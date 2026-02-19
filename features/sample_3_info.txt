@@ -1,0 +1,5 @@
+Sample: sample_3
+Input file: sample_3.mzML
+Total spectra: 1690
+MS1 spectra: 524
+Features extracted: 195454

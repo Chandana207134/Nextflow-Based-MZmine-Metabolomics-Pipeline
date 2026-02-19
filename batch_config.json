@@ -1,0 +1,134 @@
+{
+  "mzmine_version": "3.4.30",
+  "input_files": [
+    "data/sample_1.mzML",
+    "data/sample_2.mzML",
+    "data/sample_3.mzML"
+  ],
+  "spectral_library_files": [
+    "data/20230319_MoNA-export-LC-MS-MS_Positive_Mode.json"
+  ],
+  "output_dir": "results/mzmine_output",
+  "steps": [
+    {
+      "method": "AllSpectralDataImportModule",
+      "parameters": {
+        "advanced_import": false,
+        "ms1_detector": {
+          "method": "Auto",
+          "noise_level": 1000.0
+        },
+        "ms2_detector": {
+          "method": "Auto",
+          "noise_level": 1000.0
+        },
+        "denormalize_fragment_scans": false
+      }
+    },
+    {
+      "method": "MassDetectionModule",
+      "parameters": {
+        "ms_level": 1,
+        "detector": "Auto",
+        "noise_level": 3000.0,
+        "denormalize_fragment_scans": false
+      }
+    },
+    {
+      "method": "MassDetectionModule",
+      "parameters": {
+        "ms_level": 2,
+        "detector": "Auto",
+        "noise_level": 3000.0,
+        "denormalize_fragment_scans": false
+      }
+    },
+    {
+      "method": "ModularADAPChromatogramBuilderModule",
+      "parameters": {
+        "min_consecutive_scans": 5,
+        "min_intensity": 300000.0,
+        "min_absolute_height": 500000.0,
+        "mz_tolerance": {"abs": 0.002, "ppm": 10.0},
+        "ms_level": 1
+      }
+    },
+    {
+      "method": "MinimumSearchFeatureResolverModule",
+      "parameters": {
+        "chromatographic_threshold": 0.842,
+        "min_peak_height": 500000.0,
+        "min_ratio_peak_top_edge": 2.0,
+        "peak_duration_range": {"min": 0.0, "max": 1.501},
+        "min_scans": 5,
+        "dimension": "Retention time"
+      }
+    },
+    {
+      "method": "JoinAlignerModule",
+      "parameters": {
+        "mz_tolerance": {"abs": 0.0015, "ppm": 5.0},
+        "rt_tolerance": 0.1,
+        "weight_mz": 3.0,
+        "weight_rt": 1.0
+      }
+    },
+    {
+      "method": "CorrelateGroupingModule",
+      "parameters": {
+        "rt_tolerance": 0.055,
+        "min_feature_height": 0.0,
+        "intensity_correlation_threshold": 30000.0,
+        "feature_shape_correlation": {"min_data_points": 5, "min_feature_shape_correlation": 0.85},
+        "feature_height_correlation": {"min_samples": 2, "min_correlation": 0.7}
+      }
+    },
+    {
+      "method": "IonNetworkingModule",
+      "parameters": {
+        "mz_tolerance": {"abs": 0.0015, "ppm": 3.0},
+        "min_height": 0.0,
+        "adducts": [
+          {"name": "H", "charge": 1, "mass_diff": 1.007276, "selected": true},
+          {"name": "Na", "charge": 1, "mass_diff": 22.989218, "selected": true},
+          {"name": "K", "charge": 1, "mass_diff": 38.963158, "selected": true},
+          {"name": "NH4", "charge": 1, "mass_diff": 18.033823, "selected": true}
+        ],
+        "neutral_losses": [
+          {"name": "H2O", "mass_diff": -18.010565, "selected": true}
+        ],
+        "annotation_refinement": {
+          "delete_small_networks_without_major_ion": true,
+          "delete_networks_without_monomer": true
+        }
+      }
+    },
+    {
+      "method": "SpectralLibrarySearchModule",
+      "parameters": {
+        "precursor_mz_tolerance": {"abs": 0.01, "ppm": 20.0},
+        "spectral_mz_tolerance": {"abs": 0.01, "ppm": 20.0},
+        "remove_precursor": true,
+        "min_matched_signals": 4,
+        "similarity_method": "Weighted cosine similarity",
+        "min_similarity": 0.2
+      }
+    },
+    {
+      "method": "CompoundAnnotationsCSVExportModule",
+      "parameters": {
+        "top_n_per_method": 10
+      }
+    },
+    {
+      "method": "GnpsFbmnExportAndSubmitModule",
+      "parameters": {
+        "merge_ms2": false,
+        "filter_rows": "MS2 OR ION IDENTITY",
+        "feature_intensity": "Area",
+        "csv_export": "ALL",
+        "submit_to_gnps": false
+      }
+    }
+  ]
+}

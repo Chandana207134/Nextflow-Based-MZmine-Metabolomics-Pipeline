@@ -1,0 +1,27 @@
+============================================================
+MS Data Processing Summary
+============================================================
+
+Sample: sample_1
+  Features detected: 50,000
+  Total intensity: 2.73e+12
+  Mean intensity: 54551555.40
+  m/z range: 400.24 - 1504.31
+  RT range: 19.35 - 59.97 min
+
+Sample: sample_2
+  Features detected: 50,000
+  Total intensity: 3.53e+09
+  Mean intensity: 70564.13
+  m/z range: 300.05 - 799.83
+  RT range: 1501.41 - 2499.52 min
+
+Sample: sample_3
+  Features detected: 50,000
+  Total intensity: 3.29e+09
+  Mean intensity: 65816.77
+  m/z range: 300.08 - 799.83
+  RT range: 1500.16 - 2497.89 min
+
+Total samples: 3
+Total features: 150,000
